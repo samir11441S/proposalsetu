@@ -22,6 +22,7 @@ export const RULES: Rule[] = [
   R("BR-02", "Without a negotiated rate, indirect cost is at most 15% of MTDC. MTDC leaves out equipment, participant support and the part of each subaward above US$50,000.", "2 CFR 200.414 and 2 CFR 200.1", "United States"),
   R("BR-03", "If the call states its own indirect cost cap, the call's cap wins.", "ProposalSetu budget rules", "Any"),
   R("BR-04", "Foreign donations: warn if administration is above 20% of the budget.", "Reported for the Foreign Donations Act 2016; check the 2026 amendment", "Bangladesh", "Verify"),
+  R("SC-01", "A mandatory document that is missing or expired, or a failed budget rule, holds the decision at CONDITIONAL even when the score is 80 or more.", "ProposalSetu scoring rules", "Any"),
   R("BD-01", "Foreign-funded NGO projects go through the NGO Affairs Bureau on form FD-6. At Tk 50 lakh a year or less, prior approval may not be needed since the 2025-26 amendment.", "Reported 2025-26 amendment; confirm with the Bureau", "Bangladesh", "Verify"),
   R("BD-02", "Public tenders run through e-GP, so e-GP registration is a knock-out document.", "Public Procurement Rules 2025", "Bangladesh"),
 ];

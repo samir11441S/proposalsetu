@@ -13,7 +13,7 @@ export default function Page() {
           <p><strong>Read your own call.</strong> On Analyse, choose Your own text, tick the consent box, then paste the text or pick a .txt file of up to 200 KB. Your call then appears on every other step.</p>
           <p><strong>Fix a wrong label.</strong> Change the label next to a requirement. The app remembers it for the same text in this browser and shows &ldquo;Remembered correction&rdquo;.</p>
           <p><strong>Share the work.</strong> Give each requirement an owner, a status and a comment. The board shows open tasks and the next deadline.</p>
-          <p><strong>Understand the score.</strong> 80 or more is GO, 60 to 79 is CONDITIONAL and below 60 is NO-GO. One failed knock-out makes it NO-GO whatever the score.</p>
+          <p><strong>Understand the score.</strong> 80 or more is GO, 60 to 79 is CONDITIONAL and below 60 is NO-GO. One failed knock-out makes it NO-GO whatever the score. A missing or expired mandatory document, or a failed budget rule, holds a GO at CONDITIONAL (rule SC-01).</p>
           <p><strong>Check your own budget.</strong> Changing figures needs the Finance role. Use the button on the budget page.</p>
         </div>
       </Section>

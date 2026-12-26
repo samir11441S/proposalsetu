@@ -12,6 +12,7 @@ const seed = async () => (await handle("approvals", new Request("http://localhos
 describe("roles and approvals", () => {
   test("403 for the wrong role", async () => { const s = await seed(); for (const role of [undefined, "Officer", "Finance"] as const) expect((await call("approve", { ...s, decision: "approved" }, role)).status).toBe(403); });
   test("an approver gets a receipt", async () => { const r = await call("approve", { ...(await seed()), decision: "approved" }, "Approver"); expect(r.status).toBe(200); expect(r.data.receipt.receiptId).toMatch(/^RCPT-[0-9A-F]{8}$/); expect(r.data.events[0].result).toBe(r.data.receipt.receiptId); });
+  test("the approver sees that a decision was held back", async () => { const { item } = (await call("approvals", { callId: "coastal", kind: "go-no-go" }, "Officer")).data; expect(item.title).toContain("CONDITIONAL"); expect(item.ruleIds).toContain("SC-01"); expect(item.detail).toContain("Held at CONDITIONAL"); });
   test("a changed item is refused", async () => { const s = await seed(); s.item.title = "Changed"; expect((await call("approve", { ...s, decision: "approved" }, "Approver")).status).toBe(400); });
   test("a changed cookie falls back to Officer", async () => { const c = roleCookie("Approver").split(";")[0]; expect((await call("approve", {}, undefined, { cookie: `${c}x` })).status).toBe(403); });
   test("an approver cannot prepare an item", async () => expect((await call("approvals", { callId: "coastal", kind: "go-no-go" }, "Approver")).status).toBe(403));

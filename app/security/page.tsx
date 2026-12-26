@@ -27,7 +27,7 @@ export default function Page() {
         <p className="prose-w mt-3">There is only one Bangla call, so one line moves its result by about 5 points. The set is too small to prove the two languages are equal.</p>
       </Section>
       <Section title="People decide">
-        <ul className="prose-w list-disc space-y-1 pl-6"><li>Every result shows the rule and the source line behind it.</li><li>A person must approve the final decision, a requirement marked not applicable, a deadline conflict and a proposal marked ready.</li><li>A failed knock-out cannot be overridden by a score.</li><li>If a check on an output fails, the output is thrown away and the page says &ldquo;Needs human review&rdquo;.</li></ul>
+        <ul className="prose-w list-disc space-y-1 pl-6"><li>Every result shows the rule and the source line behind it.</li><li>A person must approve the final decision, a requirement marked not applicable, a deadline conflict and a proposal marked ready.</li><li>A failed knock-out cannot be overridden by a score.</li><li>A high score cannot hide an expired mandatory document or a broken budget rule. The decision stays at CONDITIONAL until it is fixed.</li><li>If a check on an output fails, the output is thrown away and the page says &ldquo;Needs human review&rdquo;.</li></ul>
       </Section>
       <Section title="Known limits"><ul className="prose-w list-disc space-y-1 pl-6">{LIMITS.map((l) => <li key={l}>{l}</li>)}</ul></Section>
     </>

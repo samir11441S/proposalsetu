@@ -26,6 +26,7 @@ export function ScorePage({ calls }: { calls: CallItem[] }) {
         <div className="mt-6" aria-live="polite">
           <div className={`flex flex-wrap items-baseline gap-x-6 gap-y-1 rounded-xl p-5 text-white ${color}`}><p className="text-4xl font-semibold">{s.decision}</p><p className="num text-2xl">{s.score} of 100</p>{before && <p>Before: {before}</p>}</div>
           {s.knockouts.map((k) => <div key={k.requirementId} className="mt-4"><Notice tone="bad"><strong>Knock-out failed: {k.requirementId}.</strong> {k.text} {k.reason} Rules {k.ruleIds.join(", ")}. No score can override this.</Notice></div>)}
+          {s.cap && <div className="mt-4"><Notice tone="warn"><strong>Held at CONDITIONAL.</strong> The score alone would be a GO, but these must be fixed first (rule {s.cap.ruleId}):<ul className="mt-1 list-disc pl-6">{s.cap.reasons.map((r) => <li key={r.text}>{r.text} Rule {r.ruleIds.join(", ")}.</li>)}</ul></Notice></div>}
           <div className="mt-4 flex flex-wrap items-center gap-3">
             {needsEgp && <button type="button" className="btn btn-warm" disabled={busy} onClick={() => calc([...added, "egp"])}>Add e-GP registration</button>}
             {added.includes("egp") && <><Notice tone="good">e-GP registration added as a trial. Your document register is not changed.</Notice><button type="button" className="link" onClick={() => calc([])}>Take it out again</button></>}
@@ -41,7 +42,7 @@ export function ScorePage({ calls }: { calls: CallItem[] }) {
             ))}
           </ul>
           {s.fixes.length > 0 && <><h2 className="mt-8">Fix before you submit</h2><ul className="prose-w mt-2 list-disc space-y-1 pl-6">{s.fixes.map((f) => <li key={f}>{f}</li>)}</ul></>}
-          <p className="mt-4 text-soft">Scored as of {s.asOf.slice(0, 10)}. 80 or more is GO, 60 to 79 is CONDITIONAL, below 60 is NO-GO. This is advice until an approver signs it.</p>
+          <p className="mt-4 text-soft">Scored as of {s.asOf.slice(0, 10)}. 80 or more is GO, 60 to 79 is CONDITIONAL, below 60 is NO-GO. A missing or expired mandatory document, or a failed budget rule, holds a GO at CONDITIONAL. This is advice until an approver signs it.</p>
           <div className="mt-4"><RequestApproval key={`${id}-${s.decision}-${s.score}`} kind="go-no-go" callId={id} label="Request final decision" extra={{ addedDocs: added }} /></div>
         </div>
       )}

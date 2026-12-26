@@ -3,13 +3,14 @@ import { evidenceFor } from "./checker";
 import { DAY } from "./dates";
 
 const r1 = (x: number) => Math.round(x * 10) / 10;
-export interface ScoreInput { analysis: Analysis; docs: DocCheck[]; budget: BudgetResult | null; draft: DraftSection[]; weights: Weights; asOf: string; excluded?: string[] }
+export interface ScoreInput { analysis: Analysis; docs: DocCheck[]; budget: BudgetResult | null; draft: DraftSection[]; weights: Weights; asOf: string; excluded?: string[]; rulesOff?: string[] }
 
-export function decide(score: number, knockouts: number): Score["decision"] {
+export function decide(score: number, knockouts: number, blockers = 0): Score["decision"] {
   if (knockouts > 0) return "NO-GO"; // EX-04: no score can override a failed knock-out.
+  if (score >= 80 && blockers > 0) return "CONDITIONAL"; // SC-01: a broken document or budget rule holds back a GO.
   return score >= 80 ? "GO" : score >= 60 ? "CONDITIONAL" : "NO-GO";
 }
-export function computeScore({ analysis, docs, budget, draft, weights, asOf, excluded = [] }: ScoreInput): Score {
+export function computeScore({ analysis, docs, budget, draft, weights, asOf, excluded = [], rulesOff = [] }: ScoreInput): Score {
   const active = analysis.requirements.filter((r) => !excluded.includes(r.text));
   const elig = active.filter((r) => r.type === "MANDATORY" && r.category === "eligibility");
   const ev = elig.map((r) => ({ r, e: evidenceFor(r, docs) }));
@@ -44,13 +45,20 @@ export function computeScore({ analysis, docs, budget, draft, weights, asOf, exc
   ];
   const score = r1(parts.reduce((s, p) => s + p.points, 0));
   const knockouts = failed.map((f) => ({ requirementId: f.r.id, text: f.r.text, reason: f.e.reason, ruleIds: [...new Set(["EX-04", ...f.e.ruleIds])] }));
+  const blockers = rulesOff.includes("SC-01") ? [] : [
+    ...asked.filter((d) => d.status === "Missing" || d.status === "Expired before deadline").map((d) => ({ text: `${d.name}: ${d.status.toLowerCase()}.`, ruleIds: d.ruleIds })),
+    ...fails.map((c) => ({ text: c.text, ruleIds: [c.ruleId] })),
+  ];
+  const decision = decide(score, knockouts.length, blockers.length);
+  // Only reported when it changed the answer.
+  const cap = decision !== decide(score, knockouts.length) ? { ruleId: "SC-01", reasons: blockers } : null;
   const fixes = [
     ...failed.map((f) => `Fix the knock-out ${f.r.id} first: ${f.e.reason}`),
     ...badDocs.map((d) => `${d.name}: ${d.reason}`), ...fails.map((c) => c.text),
     ...draft.filter((s) => !s.approvedContent).map((s) => `Write the section "${s.title}".`),
     ...(analysis.deadline.conflict ? ["Ask an approver to confirm which deadline is right (DL-03)."] : []),
   ];
-  return { decision: decide(score, knockouts.length), score, parts, knockouts, fixes: [...new Set(fixes)], asOf };
+  return { decision, score, parts, knockouts, cap, fixes: [...new Set(fixes)], asOf };
 }
 export function assignTasks(a: Analysis, docs: DocCheck[], budget: BudgetResult | null, draft: DraftSection[], milestones: Plan["milestones"]): Plan["tasks"] {
   const due = (key: string) => milestones.find((m) => m.key === key)?.date ?? null;

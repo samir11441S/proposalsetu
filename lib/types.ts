@@ -83,6 +83,7 @@ export const zScore = z.object({
   decision: z.enum(["GO", "CONDITIONAL", "NO-GO"]), score: z.number().min(0).max(100),
   parts: z.array(z.object({ key: z.string(), label: z.string(), points: z.number(), max: z.number(), lost: z.number(), why: z.string() })),
   knockouts: z.array(z.object({ requirementId: z.string(), text: z.string(), reason: z.string(), ruleIds: z.array(z.string()) })),
+  cap: z.object({ ruleId: z.string(), reasons: z.array(z.object({ text: z.string(), ruleIds: z.array(z.string()) })).min(1) }).nullable(),
   fixes: z.array(z.string()), asOf: z.string(),
 });
 export type Score = z.infer<typeof zScore>;

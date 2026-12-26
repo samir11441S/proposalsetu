@@ -63,13 +63,24 @@ describe("budget rules", () => {
 });
 
 describe("score, draft and projection", () => {
-  const scoreOf = (id: string, extra: string[] = []) => {
-    const c = getCall(id)!, analysis = read(id), register = DOCUMENTS.map((d) => (extra.includes(d.type) ? { ...d, present: true, expiresOn: "2027-12-25" } : d));
-    return computeScore({ analysis, docs: checkDocuments(register, analysis), budget: checkBudget(c.budget, analysis.indirectCap), draft: buildDraft(analysis, KNOWLEDGE, c.special), weights: DEFAULT_WEIGHTS, asOf: "2026-12-26T00:00:00Z" });
+  const scoreOf = (id: string, extra: string[] = [], o: { rulesOff?: string[]; fixed?: boolean } = {}) => {
+    const c = getCall(id)!, analysis = read(id), register = DOCUMENTS.map((d) => (extra.includes(d.type) || o.fixed ? { ...d, present: true, expiresOn: "2027-12-25" } : d));
+    return computeScore({ analysis, docs: checkDocuments(register, analysis), budget: checkBudget(o.fixed ? { ...c.budget, claimedIndirect: 46500, statedTotal: 426500 } : c.budget, analysis.indirectCap), draft: buildDraft(analysis, KNOWLEDGE, c.special), weights: DEFAULT_WEIGHTS, asOf: "2026-12-26T00:00:00Z", rulesOff: o.rulesOff });
   };
   test("weights total 100", () => { expect(Object.values(DEFAULT_WEIGHTS).reduce((a, x) => a + x, 0)).toBe(100); expect(zWeights.safeParse({ ...DEFAULT_WEIGHTS, time: 16 }).success).toBe(false); });
   test("a knock-out overrides the score", () => { expect(decide(100, 1)).toBe("NO-GO"); expect([decide(80, 0), decide(79.9, 0), decide(60, 0), decide(59.9, 0)]).toEqual(["GO", "CONDITIONAL", "CONDITIONAL", "NO-GO"]); });
   test("F4 e-GP registration changes the decision", () => { const a = scoreOf("ict"), b = scoreOf("ict", ["egp"]); console.log("ict", a.decision, a.score, "->", b.decision, b.score, "| coastal", scoreOf("coastal").decision, scoreOf("coastal").score, "| women", scoreOf("women").decision, scoreOf("women").score, "| messy", scoreOf("messy").decision, scoreOf("messy").score); expect(a.decision).toBe("NO-GO"); expect(a.knockouts[0].ruleIds).toContain("BD-02"); expect(a.knockouts.every((k) => /e-GP/.test(k.text))).toBe(true); expect(b.decision).not.toBe("NO-GO"); expect(b.score).toBeGreaterThan(a.score); });
+  test("SC-01 a broken document or budget rule holds a GO at CONDITIONAL", () => {
+    expect([decide(95, 0, 1), decide(95, 0, 0), decide(70, 0, 1), decide(50, 0, 1), decide(95, 1, 1)]).toEqual(["CONDITIONAL", "GO", "CONDITIONAL", "NO-GO", "NO-GO"]);
+    const s = scoreOf("coastal"); expect(s.score).toBeGreaterThanOrEqual(80); expect(s.decision).toBe("CONDITIONAL");
+    expect(s.cap?.ruleId).toBe("SC-01"); expect(s.cap?.reasons.flatMap((r) => r.ruleIds)).toEqual(["DC-01", "BR-02"]);
+    expect(scoreOf("ict", ["egp"])).toMatchObject({ decision: "CONDITIONAL", cap: { reasons: [{ ruleIds: ["DC-01"] }] } });
+  });
+  test("SC-01 lets a GO through once everything is fixed, or when it is switched off", () => {
+    expect(scoreOf("coastal", [], { fixed: true })).toMatchObject({ decision: "GO", cap: null });
+    expect(scoreOf("coastal", [], { rulesOff: ["SC-01"] })).toMatchObject({ decision: "GO", cap: null });
+    expect(scoreOf("messy").cap).toBeNull(); // Already below 80, so nothing was held back.
+  });
   test("points and points lost add up", () => { for (const c of CALLS) { const s = scoreOf(c.id); for (const p of s.parts) expect(p.points + p.lost).toBeCloseTo(p.max); } });
   test("F6 five sections, one with no approved content", () => { for (const c of CALLS) { const d = buildDraft(read(c.id), KNOWLEDGE, c.special); expect(d).toHaveLength(5); expect(d.filter((s) => s.text === NO_CONTENT)).toHaveLength(1); expect(draftProblems(d, KNOWLEDGE)).toBeNull(); } });
   test("a draft with an invented number is refused", () => { const d = buildDraft(read("coastal"), KNOWLEDGE, getCall("coastal")!.special); d[0].text += " We won 99 awards."; expect(draftProblems(d, KNOWLEDGE)).toContain("no source"); });

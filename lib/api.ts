@@ -65,6 +65,7 @@ function unwrap<T>(r: AgentResult<T>, events: AuditEvent[]): T {
   if (!r.ok) throw Object.assign(new ApiError(422, r.message), { events });
   return r.data;
 }
+const scoreRules = (s: Score) => [...new Set([...s.knockouts.flatMap((k) => k.ruleIds), ...(s.cap ? [s.cap.ruleId, ...s.cap.reasons.flatMap((r) => r.ruleIds)] : [])])];
 interface Pipeline { analysis: Analysis; asOf: string; config: EngineConfig; events: AuditEvent[]; docs?: DocCheck[]; budget?: BudgetResult | null; budgetInput?: BudgetInput | null; draft?: DraftSection[]; score?: Score; plan?: Plan; ics?: string | null }
 /** Runs the agents in order. Each page asks for the last step it needs, so every page works on a first visit. */
 function pipeline(i: CallInput, role: string, upTo: "read" | "check" | "budget" | "draft" | "score" | "plan"): Pipeline {
@@ -105,10 +106,10 @@ function pipeline(i: CallInput, role: string, upTo: "read" | "check" | "budget" 
   if (upTo === "draft") return { ...out, docs, budget, draft };
 
   const excluded = (i.receipts ?? []).filter((r) => r.item.kind === "not-applicable" && r.item.callId === i.callId && r.decision === "approved" && verify(receiptData(r), r.sig)).map((r) => r.item.subject);
-  const scoreInput = { analysis, docs, budget, draft, weights: cfg.weights, asOf, excluded };
+  const scoreInput = { analysis, docs, budget, draft, weights: cfg.weights, asOf, excluded, rulesOff: off };
   const score = unwrap(runAgent({
     agent: "Coordinator", action: "Score readiness", role, input: [analysis.callId, docs, cfg.weights], schema: schemas.score, run: () => provider.score(scoreInput),
-    describe: (s) => ({ result: `${s.decision}, ${s.score} points${s.knockouts.length ? `, knock-out ${s.knockouts.map((k) => k.requirementId).join(", ")}` : ""}`, ruleIds: [...new Set(s.knockouts.flatMap((k) => k.ruleIds))], confidence: s.parts[0].why.includes("person") ? "MEDIUM" : "HIGH" }),
+    describe: (s) => ({ result: `${s.decision}, ${s.score} points${s.knockouts.length ? `, knock-out ${s.knockouts.map((k) => k.requirementId).join(", ")}` : ""}${s.cap ? `, held at CONDITIONAL: ${s.cap.reasons.map((r) => r.text).join(" ")}` : ""}`, ruleIds: scoreRules(s), confidence: s.parts[0].why.includes("person") ? "MEDIUM" : "HIGH" }),
   }), events);
   if (upTo === "score") return { ...out, docs, budget, draft, score };
 
@@ -144,8 +145,8 @@ function requestApproval(i: z.infer<typeof zRequest>, s: Session) {
   if (i.kind === "ready-to-submit" && score.knockouts.length) throw new ApiError(409, `This proposal cannot be marked ready. A knock-out failed: ${score.knockouts[0].reason} No score or approval overrides that (EX-04).`);
   return makeItem({
     ...base, title: i.kind === "go-no-go" ? `Final decision: ${score.decision} for ${title}` : `Mark ${title} ready to submit`,
-    detail: `Score ${score.score} of 100. ${score.parts.filter((x) => x.lost > 0).map((x) => `${x.label} lost ${x.lost}: ${x.why}`).join(" ")}`.slice(0, 1200),
-    ruleIds: score.knockouts.length ? ["EX-04"] : [], subject: `${score.decision} ${score.score}`,
+    detail: `Score ${score.score} of 100. ${score.cap ? `Held at CONDITIONAL by ${score.cap.ruleId}. ` : ""}${score.parts.filter((x) => x.lost > 0).map((x) => `${x.label} lost ${x.lost}: ${x.why}`).join(" ")}`.slice(0, 1200),
+    ruleIds: scoreRules(score), subject: `${score.decision} ${score.score}`,
   });
 }
 /** The waiting item every new visitor sees at /admin/approvals. Built by the engine, not typed in. */
