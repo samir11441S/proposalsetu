@@ -1,1 +1,314 @@
-{ "savedAt": null, "target": null, "checks": [] }
+{
+  "savedAt": "2026-12-26T09:38:46.754Z",
+  "target": "https://proposalsetu.vercel.app",
+  "checks": [
+    {
+      "time": "2026-12-26T09:38:43.583Z",
+      "test": "Route /",
+      "pass": true,
+      "method": "Page request without cookies",
+      "detail": "Status 200, 891 words"
+    },
+    {
+      "time": "2026-12-26T09:38:43.624Z",
+      "test": "Route /app",
+      "pass": true,
+      "method": "Page request without cookies",
+      "detail": "Status 200, 182 words"
+    },
+    {
+      "time": "2026-12-26T09:38:43.585Z",
+      "test": "Route /app/analyze",
+      "pass": true,
+      "method": "Page request without cookies",
+      "detail": "Status 200, 196 words"
+    },
+    {
+      "time": "2026-12-26T09:38:43.614Z",
+      "test": "Route /app/documents",
+      "pass": true,
+      "method": "Page request without cookies",
+      "detail": "Status 200, 222 words"
+    },
+    {
+      "time": "2026-12-26T09:38:43.624Z",
+      "test": "Route /app/score",
+      "pass": true,
+      "method": "Page request without cookies",
+      "detail": "Status 200, 190 words"
+    },
+    {
+      "time": "2026-12-26T09:38:43.588Z",
+      "test": "Route /app/budget",
+      "pass": true,
+      "method": "Page request without cookies",
+      "detail": "Status 200, 214 words"
+    },
+    {
+      "time": "2026-12-26T09:38:43.605Z",
+      "test": "Route /app/draft",
+      "pass": true,
+      "method": "Page request without cookies",
+      "detail": "Status 200, 188 words"
+    },
+    {
+      "time": "2026-12-26T09:38:43.604Z",
+      "test": "Route /app/timeline",
+      "pass": true,
+      "method": "Page request without cookies",
+      "detail": "Status 200, 180 words"
+    },
+    {
+      "time": "2026-12-26T09:38:43.590Z",
+      "test": "Route /features",
+      "pass": true,
+      "method": "Page request without cookies",
+      "detail": "Status 200, 412 words"
+    },
+    {
+      "time": "2026-12-26T09:38:43.605Z",
+      "test": "Route /demo-user",
+      "pass": true,
+      "method": "Page request without cookies",
+      "detail": "Status 200, 173 words"
+    },
+    {
+      "time": "2026-12-26T09:38:43.623Z",
+      "test": "Route /demo-admin",
+      "pass": true,
+      "method": "Page request without cookies",
+      "detail": "Status 200, 164 words"
+    },
+    {
+      "time": "2026-12-26T09:38:43.605Z",
+      "test": "Route /admin",
+      "pass": true,
+      "method": "Page request without cookies",
+      "detail": "Status 200, 182 words"
+    },
+    {
+      "time": "2026-12-26T09:38:43.645Z",
+      "test": "Route /admin/approvals",
+      "pass": true,
+      "method": "Page request without cookies",
+      "detail": "Status 200, 193 words"
+    },
+    {
+      "time": "2026-12-26T09:38:43.606Z",
+      "test": "Route /data",
+      "pass": true,
+      "method": "Page request without cookies",
+      "detail": "Status 200, 455 words"
+    },
+    {
+      "time": "2026-12-26T09:38:43.599Z",
+      "test": "Route /security",
+      "pass": true,
+      "method": "Page request without cookies",
+      "detail": "Status 200, 636 words"
+    },
+    {
+      "time": "2026-12-26T09:38:43.593Z",
+      "test": "Route /architecture",
+      "pass": true,
+      "method": "Page request without cookies",
+      "detail": "Status 200, 552 words"
+    },
+    {
+      "time": "2026-12-26T09:38:43.584Z",
+      "test": "Route /presentation",
+      "pass": true,
+      "method": "Page request without cookies",
+      "detail": "Status 200, 432 words"
+    },
+    {
+      "time": "2026-12-26T09:38:43.658Z",
+      "test": "Route /pitchdeck",
+      "pass": true,
+      "method": "Page request without cookies",
+      "detail": "Status 200, 1090 words"
+    },
+    {
+      "time": "2026-12-26T09:38:43.592Z",
+      "test": "Route /audit",
+      "pass": true,
+      "method": "Page request without cookies",
+      "detail": "Status 200, 564 words"
+    },
+    {
+      "time": "2026-12-26T09:38:43.576Z",
+      "test": "Route /docs",
+      "pass": true,
+      "method": "Page request without cookies",
+      "detail": "Status 200, 805 words"
+    },
+    {
+      "time": "2026-12-26T09:38:43.931Z",
+      "test": "F1 Requirement finder",
+      "pass": true,
+      "method": "Live API without cookies",
+      "detail": "28 requirements, each with label, line and rule"
+    },
+    {
+      "time": "2026-12-26T09:38:44.135Z",
+      "test": "F2 Bangla call reader",
+      "pass": true,
+      "method": "Live API without cookies",
+      "detail": "23 requirements, Bangla summary has the deadline"
+    },
+    {
+      "time": "2026-12-26T09:38:44.292Z",
+      "test": "F3 Missing and expired documents",
+      "pass": true,
+      "method": "Live API without cookies",
+      "detail": "Audit report: Expired before deadline. Missing: e-GP registration"
+    },
+    {
+      "time": "2026-12-26T09:38:44.732Z",
+      "test": "F4 Go/no-go score",
+      "pass": true,
+      "method": "Live API without cookies",
+      "detail": "NO-GO 81.1, then GO 94.3"
+    },
+    {
+      "time": "2026-12-26T09:38:44.969Z",
+      "test": "F5 Budget rule check",
+      "pass": true,
+      "method": "Live API without cookies",
+      "detail": "Allowed 46500, claimed 57000, over by 10500"
+    },
+    {
+      "time": "2026-12-26T09:38:45.187Z",
+      "test": "F6 Draft builder with sources",
+      "pass": true,
+      "method": "Live API without cookies",
+      "detail": "5 sections, 1 without approved content"
+    },
+    {
+      "time": "2026-12-26T09:38:45.354Z",
+      "test": "F7 Deadline planner",
+      "pass": true,
+      "method": "Live API without cookies",
+      "detail": "27 Feb 2027 4:00 AM Dhaka, 4 milestones, calendar file ready"
+    },
+    {
+      "time": "2026-12-26T09:38:45.697Z",
+      "test": "Officer calls approve and gets 403",
+      "pass": true,
+      "method": "Live API without cookies",
+      "detail": "Status 403: Officer cannot approve or reject. This needs the role Approver."
+    },
+    {
+      "time": "2026-12-26T09:38:45.834Z",
+      "test": "Role cookie is httpOnly, secure and sameSite",
+      "pass": true,
+      "method": "Response header",
+      "detail": ""
+    },
+    {
+      "time": "2026-12-26T09:38:45.972Z",
+      "test": "F8 Human approval and audit trail",
+      "pass": true,
+      "method": "Live API with the demo admin cookie",
+      "detail": "Receipt and log entry RCPT-A577C549"
+    },
+    {
+      "time": "2026-12-26T09:38:46.485Z",
+      "test": "Text over 200 KB is refused",
+      "pass": true,
+      "method": "Live API without cookies",
+      "detail": "This text is larger than 200 KB. Please paste only the sections with instructions, or split the call into parts."
+    },
+    {
+      "time": "2026-12-26T09:38:46.611Z",
+      "test": "Security headers",
+      "pass": true,
+      "method": "Response header",
+      "detail": ""
+    },
+    {
+      "time": "2026-12-26T09:38:46.752Z",
+      "test": "Server runs in Singapore",
+      "pass": true,
+      "method": "Live API without cookies",
+      "detail": "Region sin1"
+    },
+    {
+      "time": "2026-12-26T09:38:46.752Z",
+      "test": "Mandatory recall is at least 90%",
+      "pass": true,
+      "method": "Unit test run on four labelled calls",
+      "detail": "76 of 79"
+    },
+    {
+      "time": "2026-12-26T09:35:29Z",
+      "test": "F1 in the browser",
+      "pass": true,
+      "method": "Browser on the live site, 360 px wide",
+      "detail": "28 requirements shown after Analyse"
+    },
+    {
+      "time": "2026-12-26T09:35:29Z",
+      "test": "F2 in the browser",
+      "pass": true,
+      "method": "Browser on the live site, 360 px wide",
+      "detail": "23 requirements and a Bangla summary"
+    },
+    {
+      "time": "2026-12-26T09:35:29Z",
+      "test": "F3 in the browser",
+      "pass": true,
+      "method": "Browser on the live site, 360 px wide",
+      "detail": "Audit report expired, e-GP registration missing"
+    },
+    {
+      "time": "2026-12-26T09:35:29Z",
+      "test": "F4 in the browser",
+      "pass": true,
+      "method": "Browser on the live site, 360 px wide",
+      "detail": "NO-GO 81.1, then GO 94.3 after adding e-GP"
+    },
+    {
+      "time": "2026-12-26T09:35:29Z",
+      "test": "F5 in the browser",
+      "pass": true,
+      "method": "Browser on the live site, 360 px wide",
+      "detail": "US$46,500 allowed, US$57,000 claimed, over by US$10,500"
+    },
+    {
+      "time": "2026-12-26T09:35:29Z",
+      "test": "F6 in the browser",
+      "pass": true,
+      "method": "Browser on the live site, 360 px wide",
+      "detail": "5 sections, 1 without approved content"
+    },
+    {
+      "time": "2026-12-26T09:35:29Z",
+      "test": "F7 in the browser",
+      "pass": true,
+      "method": "Browser on the live site, 360 px wide",
+      "detail": "4 milestones, all on a Thursday, and a calendar button"
+    },
+    {
+      "time": "2026-12-26T09:35:29Z",
+      "test": "F8 in the browser",
+      "pass": true,
+      "method": "Browser on the live site, 360 px wide",
+      "detail": "RCPT-1F8F8458 at the top of the audit log"
+    },
+    {
+      "time": "2026-12-26T09:35:29Z",
+      "test": "No sideways scrolling at 360 px",
+      "pass": true,
+      "method": "Browser on the live site, 360 px wide",
+      "detail": "8 pages measured"
+    },
+    {
+      "time": "2026-12-26T09:35:29Z",
+      "test": "No console errors on /app pages",
+      "pass": true,
+      "method": "Browser on the live site, 360 px wide",
+      "detail": "None seen on 6 pages"
+    }
+  ]
+}

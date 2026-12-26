@@ -49,7 +49,7 @@ export function DataButtons() {
         <button type="button" className="btn btn-2" disabled={!ready} onClick={() => { if (confirm("Delete your workspace from this browser? This cannot be undone.")) { reset(); setMsg("Your workspace was deleted from this browser."); } }}>Delete my data</button>
       </div>
       <p role="status" className="mt-3">{msg}</p>
-      <p className="text-soft">Right now this browser holds {ws.events.length} log entries, {ws.receipts.length} receipts and {Object.keys(ws.corrections).length} remembered corrections.</p>
+      <p className="text-soft">This browser now holds: log entries {ws.events.length}, receipts {ws.receipts.length}, remembered corrections {Object.keys(ws.corrections).length}.</p>
     </div>
   );
 }

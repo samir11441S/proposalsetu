@@ -18,7 +18,7 @@
 }
 :root { color-scheme: light; }
 html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
-body { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); font-size: 1.0625rem; line-height: 1.6; }
+body { overflow-x: clip; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); font-size: 1.0625rem; line-height: 1.6; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 :focus-visible { outline: 3px solid var(--color-warm); outline-offset: 2px; border-radius: 4px; }
 

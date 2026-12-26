@@ -56,5 +56,5 @@ export function RequestApproval({ kind, callId, label, extra }: { kind: string; 
   );
 }
 export const typeTone = (t: string) => (t === "MANDATORY" ? "good" : t === "PROHIBITION" ? "bad" : "plain") as "good" | "bad" | "plain";
-export const nice = (s: string) => s[0] + s.slice(1).toLowerCase();
+export const nice = (s: string) => s[0].toUpperCase() + s.slice(1).toLowerCase();
 export const longDate = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });

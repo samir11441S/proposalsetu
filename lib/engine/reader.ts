@@ -84,14 +84,16 @@ const splitSentences = (s: string) => s.split(/(?<=[.;।?!])\s+(?=[A-Z\u0980-\u
 }, []);
 
 export const normalise = (s: string) => toAsciiDigits(nfc(s).toLowerCase()).replace(BULLET, "").replace(/[^\p{L}\p{M}\p{N}%$ ]+/gu, " ").replace(/\s+/g, " ").trim();
-function similar(a: string, b: string) {
-  if (a === b) return true;
-  const nums = (s: string) => (s.match(/\d+/g) ?? []).sort().join();
-  if (nums(a) !== nums(b)) return false;
-  const A = new Set(a.split(" ")), B = new Set(b.split(" "));
-  if (Math.min(A.size, B.size) < 5) return false;
-  const both = [...A].filter((x) => B.has(x)).length;
-  return both / (A.size + B.size - both) >= 0.85;
+interface Norm { text: string; nums: string; words: Set<string> }
+const toNorm = (text: string): Norm => ({ text, nums: (text.match(/\d+/g) ?? []).sort().join(), words: new Set(text.split(" ")) });
+function similar(a: Norm, b: Norm) {
+  if (a.text === b.text) return true;
+  if (a.nums !== b.nums) return false;
+  const small = Math.min(a.words.size, b.words.size), large = Math.max(a.words.size, b.words.size);
+  if (small < 5 || small / large < 0.85) return false;
+  let both = 0;
+  for (const w of a.words) if (b.words.has(w)) both++;
+  return both / (a.words.size + b.words.size - both) >= 0.85;
 }
 
 interface Unit { text: string; lines: number[]; heading: string; inherited: Hit | null }
@@ -118,16 +120,17 @@ export function readCall(text: string, opts: ReadOptions = {}): Analysis {
   const { rulesOff = [], corrections = {}, prefix = "OWN", callId = "own" } = opts;
   const clean = nfc(text);
   const lines = clean.split(/\r?\n/);
-  const reqs: (Requirement & { norm: string })[] = [];
+  const reqs: (Requirement & { norm: Norm })[] = [];
   for (const u of toUnits(clean, opts)) {
     for (const sentence of splitSentences(u.text)) {
       const own = classify(sentence, opts);
       const hit = own ?? u.inherited;
       if (!hit) continue;
       const body = sentence.replace(BULLET, "").trim();
-      const norm = normalise(body);
-      if (!norm) continue;
-      const type = corrections[norm] ?? hit.type;
+      const key = normalise(body);
+      if (!key) continue;
+      const norm = toNorm(key);
+      const type = corrections[key] ?? hit.type;
       const same = reqs.find((r) => r.type === type && similar(r.norm, norm));
       if (same) { same.sourceLines = [...new Set([...same.sourceLines, ...u.lines])]; continue; }
       const { category, clear } = categorise(body, u.heading);
@@ -138,7 +141,7 @@ export function readCall(text: string, opts: ReadOptions = {}): Analysis {
         ruleId: hit.ruleId, ruleIds: [hit.ruleId, ...(knockout ? ["EX-04"] : []), ...(low ? ["EX-05"] : [])],
         trigger: own ? hit.trigger : `list under "${hit.trigger}"`, knockout,
         confidence: low ? "LOW" : own && !hit.variant && clear ? "HIGH" : "MEDIUM",
-        status: low ? "Needs human review" : "Open", owner: OWNER[category], remembered: norm in corrections, norm,
+        status: low ? "Needs human review" : "Open", owner: OWNER[category], remembered: key in corrections, norm,
       });
     }
   }
